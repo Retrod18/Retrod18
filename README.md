@@ -77,15 +77,27 @@ I'm Dhruv, an AI/ML engineer in Delhi, India. I build retrieval systems and LLM 
 
 ## Projects
 
+Every project is live. **Click a picture to open it.**
+
 <p align="center">
-  <a href="https://docusenseai.vercel.app"><img src="assets/card-docusense.svg" width="410" alt="DocuSense AI: upload a PDF or TXT and get a summary, key phrases, sentiment, spoken audio and answers matched from the text. FastAPI, React, Firebase."></a>
-  <a href="https://github.com/Retrod18/Auto_ml_project"><img src="assets/card-automl.svg" width="410" alt="AutoML Pipeline: give it a CSV and a target column. It cleans the data, trains several models and ranks them in an HTML report. Streamlit, scikit-learn, XGBoost."></a>
-  <a href="https://github.com/Retrod18/airforce"><img src="assets/card-airforce.svg" width="410" alt="Airforce API: a REST API over trained models that classifies an air system or estimates how an air conflict between two countries ends. FastAPI, scikit-learn, pandas."></a>
-  <a href="https://github.com/Retrod18/bookrecommendationsystem"><img src="assets/card-bookwise.svg" width="410" alt="Bookwise: name a book or pick genres and get the five best-rated matches, each with its authors, genre and summary. Python, pandas, Streamlit."></a>
-  <a href="https://retrod18.github.io/portfolio/"><img src="assets/card-portfolio.svg" width="410" alt="3D portfolio: a particle world that follows your cursor, plus a resume search engine that runs entirely in the browser. Three.js, GSAP, Matter.js."></a>
+  <a href="https://docusenseai.vercel.app"><img src="assets/site-docusense.jpg" width="410" alt="DocuSense AI website"></a>
+  <a href="https://retrod18.github.io/Auto_ml_project/"><img src="assets/site-automl.jpg" width="410" alt="AutoML Pipeline website"></a>
+  <a href="https://retrod18.github.io/airforce/"><img src="assets/site-airforce.jpg" width="410" alt="Airforce API website"></a>
+  <a href="https://retrod18.github.io/mobile_price_prediction/"><img src="assets/site-mobile.jpg" width="410" alt="Mobile Price website"></a>
+  <a href="https://retrod18.github.io/california_house_price_prediction_model/"><img src="assets/site-housing.jpg" width="410" alt="California Housing website"></a>
+  <a href="https://retrod18.github.io/Heart_Disease_Prediction_ML_Model/"><img src="assets/site-heart.jpg" width="410" alt="Heart Disease Model website"></a>
+  <a href="https://retrod18.github.io/bookrecommendationsystem/"><img src="assets/site-bookwise.jpg" width="410" alt="Bookwise website"></a>
+  <a href="https://retrod18.github.io/portfolio/"><img src="assets/site-portfolio.jpg" width="410" alt="3D portfolio website"></a>
 </p>
 
-**Code:** DocuSense ([backend](https://github.com/Retrod18/docusenseai-backend), [frontend](https://github.com/Retrod18/docusenseai-frontend)) · [AutoML Pipeline](https://github.com/Retrod18/Auto_ml_project) · [Airforce API](https://github.com/Retrod18/airforce) · [Bookwise](https://github.com/Retrod18/bookrecommendationsystem) · [3D portfolio](https://github.com/Retrod18/portfolio)
+- **[DocuSense AI](https://docusenseai.vercel.app)**: upload a PDF or text, get a summary, key phrases and tone, then ask it questions ([backend](https://github.com/Retrod18/docusenseai-backend), [frontend](https://github.com/Retrod18/docusenseai-frontend))
+- **[AutoML Pipeline](https://retrod18.github.io/Auto_ml_project/)**: give it a table and a column to predict, and it cleans the data, trains several models and ranks them ([code](https://github.com/Retrod18/Auto_ml_project))
+- **[Airforce API](https://retrod18.github.io/airforce/)**: a FastAPI service whose random forests estimate how a hypothetical air conflict would end ([code](https://github.com/Retrod18/airforce))
+- **[Mobile Price](https://retrod18.github.io/mobile_price_prediction/)**: estimates a phone's launch price from its brand and specs with gradient boosting ([code](https://github.com/Retrod18/mobile_price_prediction))
+- **[California Housing](https://retrod18.github.io/california_house_price_prediction_model/)**: click any of 20,640 districts on a map to see its estimated home value and why ([code](https://github.com/Retrod18/california_house_price_prediction_model))
+- **[Heart Disease Model](https://retrod18.github.io/Heart_Disease_Prediction_ML_Model/)**: 13 measurements, one logistic regression and the reasons behind each estimate; a learning project, not medical advice ([code](https://github.com/Retrod18/Heart_Disease_Prediction_ML_Model))
+- **[Bookwise](https://retrod18.github.io/bookrecommendationsystem/)**: name a book or pick genres and get the five best-rated matches ([code](https://github.com/Retrod18/bookrecommendationsystem))
+- **[3D portfolio](https://retrod18.github.io/portfolio/)**: a particle world that follows your cursor, with a resume search that runs in the browser ([code](https://github.com/Retrod18/portfolio))
 
 ## Skills
 
