@@ -1,4 +1,4 @@
-"""Generates every SVG in ../assets. Edit the text below, then run: python scripts/build.py
+"""Generates the SVGs in ../assets (site-*.jpg are screenshots of the project websites). Edit the text below, then run: python scripts/build.py
 
 GitHub strips JavaScript from READMEs, so all motion is CSS inside the SVGs. Each file is
 complete without its animation: if motion is off, the final frame shows.
@@ -186,96 +186,6 @@ def career(name, w, mobile):
 
 career("career.svg", 1200, False)
 career("career-mobile.svg", 640, True)
-
-
-# ---------------------------------------------------------------- project cards (600 x 380)
-def art_docusense():
-    rnd = random.Random(4)
-    out = ""
-    for r in range(6):
-        x = 36
-        while x < 540:
-            wd = rnd.randint(28, 92)
-            wd = min(wd, 564 - x)
-            hit = (r, len(out)) and rnd.random() < .2
-            out += f'<rect x="{x}" y="{74 + r*19}" width="{wd}" height="8" rx="4" fill="{ORANGE if hit else LINE}"/>'
-            x += wd + 10
-    return (out + f'<rect class="scan" x="28" y="64" width="544" height="22" rx="4" fill="{ORANGE}" fill-opacity=".16" stroke="{ORANGE}" stroke-opacity=".7"/>',
-            ".scan{animation:scan 7s ease-in-out infinite}@keyframes scan{50%{transform:translateY(98px)}}" + CALM % ".scan")
-
-
-def art_automl():
-    names, out = ["load", "clean", "explore", "train", "rank"], ""
-    out += f'<path d="M72 112H528" stroke="{LINE}" stroke-width="4"/><path class="flow" d="M72 112H528" stroke="{TEAL}" stroke-width="4" stroke-dasharray="26 430"/>'
-    for i, n in enumerate(names):
-        x = 72 + i * 114
-        out += (f'<circle cx="{x}" cy="112" r="20" fill="{BG}" stroke="{TEAL}" stroke-width="4"/>'
-                f'<circle class="node" cx="{x}" cy="112" r="9" fill="{TEAL}" style="--t:{i*1.0:.1f}s"/>'
-                + text(x, 164, n, 20, MUTED, anchor="middle"))
-    return out, (".flow{animation:flow 5s linear infinite}.node{animation:node 5s ease-out var(--t) infinite}"
-                 "@keyframes flow{from{stroke-dashoffset:26}to{stroke-dashoffset:-430}}"
-                 "@keyframes node{0%{transform:none;fill-opacity:1}30%,100%{fill-opacity:.35}}" + CALM % ".flow,.node")
-
-
-def art_airforce():
-    cx, cy = 300, 178
-    out = "".join(f'<path d="M{cx-r} {cy}A{r} {r} 0 0 1 {cx+r} {cy}" fill="none" stroke="{LINE}" stroke-width="2"/>' for r in (45, 85, 125))
-    out += "".join(f'<path d="M{cx} {cy}L{cx+250*math.cos(a):.0f} {cy-125*math.sin(a):.0f}" stroke="{LINE}"/>' for a in (math.pi/4, math.pi/2, 3*math.pi/4))
-    out += f'<g class="sweep"><path d="M{cx} {cy}L{cx-124} {cy}A124 124 0 0 1 {cx-107} {cy-62}Z" fill="{BLUE}" fill-opacity=".28"/><path d="M{cx} {cy}L{cx-107} {cy-62}" stroke="{BLUE}" stroke-width="3"/></g>'
-    for x, y, t in ((236, 122, .9), (318, 92, 2.2), (372, 138, 3.2)):
-        out += f'<circle class="blip" cx="{x}" cy="{y}" r="6" fill="{BLUE}" style="--t:{t}s"/>'
-    return out, (f".sweep{{transform-origin:{cx}px {cy}px;animation:sweep 5s linear infinite}}"
-                 ".blip{animation:blip 5s ease-out var(--t) infinite}"
-                 "@keyframes sweep{to{transform:rotate(150deg)}}@keyframes blip{0%{opacity:1}70%,100%{opacity:.25}}" + CALM % ".sweep,.blip")
-
-
-def art_portfolio():
-    rnd, out = random.Random(8), ""
-    for i in range(70):
-        a, r = rnd.uniform(0, 2 * math.pi), 18 + 215 * math.sqrt(rnd.random())
-        out += f'<circle cx="{300 + r*math.cos(a):.1f}" cy="{118 + r*.24*math.sin(a):.1f}" r="{rnd.uniform(1.2, 3.2):.1f}" fill="{rnd.choice([VIOLET, VIOLET, TEXT, ORANGE])}" class="p" style="--t:-{rnd.uniform(0, 8):.1f}s;--x:{rnd.uniform(-34, 34):.0f}px;--y:{rnd.uniform(-22, 22):.0f}px"/>'
-    return out + star(300, 118, 20), (".p{animation:drift 8s ease-in-out var(--t) infinite}"
-                                      "@keyframes drift{50%{transform:translate(var(--x),var(--y))}}" + CALM % ".p")
-
-
-def art_bookwise():
-    rnd, out, x, i = random.Random(12), f'<path d="M36 176H564" stroke="{LINE}" stroke-width="4"/>', 44, 0
-    picks = {3: 0, 7: 1, 10: 2, 14: 3, 17: 4}  # five books slide up: the app returns five matches
-    while x < 536:
-        wd, ht = rnd.randint(18, 28), rnd.randint(62, 90)
-        hit = i in picks
-        body = (f'<rect x="{x}" y="{174-ht}" width="{wd}" height="{ht}" rx="3" fill="{AMBER if hit else LINE}"/>'
-                f'<path d="M{x+5} {186-ht}H{x+wd-5}" stroke="{BG}" stroke-width="3"/>')
-        out += f'<g class="pick" style="--t:{picks[i]*.35:.2f}s">{body}</g>' if hit else body
-        x, i = x + wd + 4, i + 1
-    return out, (".pick{animation:pick 6s ease-in-out var(--t) infinite}"
-                 "@keyframes pick{0%,12%,75%,100%{transform:none}25%,60%{transform:translateY(-16px)}}" + CALM % ".pick")
-
-
-CARDS = [
-    ("docusense", "DocuSense AI", ORANGE, art_docusense,
-     ["Upload a PDF or TXT and get a summary,", "key phrases, sentiment, spoken audio", "and answers matched from the text."],
-     "FastAPI / React / Firebase"),
-    ("automl", "AutoML Pipeline", TEAL, art_automl,
-     ["Give it a CSV and a target column. It", "cleans the data, trains several models", "and ranks them in an HTML report."],
-     "Streamlit / scikit-learn / XGBoost"),
-    ("airforce", "Airforce API", BLUE, art_airforce,
-     ["REST API over trained models: classify", "an air system, or estimate how an air", "conflict between two countries ends."],
-     "FastAPI / scikit-learn / pandas"),
-    ("bookwise", "Bookwise", AMBER, art_bookwise,
-     ["Name a book or pick genres and get the", "five best-rated matches, each with its", "authors, genre and summary."],
-     "Python / pandas / Streamlit"),
-    ("portfolio", "3D portfolio", VIOLET, art_portfolio,
-     ["A particle world that follows your", "cursor, plus a resume search engine", "that runs entirely in the browser."],
-     "Three.js / GSAP / Matter.js"),
-]
-for slug, title, col, art, lines, stack in CARDS:
-    back, front = frame(600, 390, f"~/projects/{slug}")
-    pic, css = art()
-    body = back + pic + front + text(32, 232, title, 32, TEXT, weight=700)
-    body += "".join(text(32, 268 + i * 29, escape(l), 22, "#c3cadb") for i, l in enumerate(lines))
-    body += text(32, 366, stack, 21, col)
-    svg(f"card-{slug}.svg", 600, 390, title, " ".join(lines) + " Built with " + stack.replace(" / ", ", ") + ".", css, body)
 
 
 # ---------------------------------------------------------------- stack
